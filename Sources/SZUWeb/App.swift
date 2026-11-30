@@ -76,14 +76,17 @@ final class MainWindowController: NSObject, NSWindowDelegate {
         closeMenuBarPanel()
 
         if window == nil {
-            let hosting = NSHostingController(rootView: MainView().environmentObject(model))
-            let window = NSWindow(contentViewController: hosting)
+            // 先配置窗口，再挂载分栏。这样系统的侧栏工具栏在每个页面都会保留。
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 820, height: 560),
+                                  styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+                                  backing: .buffered, defer: false)
             window.title = "SZUWeb"
-            window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.titlebarAppearsTransparent = false
             window.toolbarStyle = .unified
-            window.setContentSize(NSSize(width: 820, height: 560))
-            window.minSize = NSSize(width: 720, height: 480)
+            let hosting = NSHostingController(rootView: MainView().environmentObject(model)
+                .frame(minWidth: 720, minHeight: 480))
+            hosting.sizingOptions = [.minSize]
+            window.contentViewController = hosting
             window.isReleasedWhenClosed = false
             window.delegate = self
             window.setFrameAutosaveName("SZUWebMainWindow")
