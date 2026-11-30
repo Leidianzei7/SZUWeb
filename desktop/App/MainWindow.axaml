@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SZUWeb.Desktop.MainWindow" Title="SZUWeb" Width="680" Height="530"
+        MinWidth="520" MinHeight="460" WindowStartupLocation="CenterScreen">
+  <Grid Margin="24,18,24,16" RowDefinitions="Auto,*,Auto">
+    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,12" VerticalAlignment="Center">
+      <Image Source="/Assets/SZUWeb.png" Width="52" Height="52"/>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="SZUWeb" FontSize="24" FontWeight="Bold"/>
+        <TextBlock Text="深圳大学校园网" FontSize="13" Opacity="0.7"/>
+      </StackPanel>
+    </StackPanel>
+    <TabControl Grid.Row="1" x:Name="Tabs" SelectionChanged="OnTabChanged">
+      <TabItem Header="概览">
+        <ScrollViewer>
+          <StackPanel Spacing="12" Margin="2,16,8,8">
+            <TextBlock x:Name="Connectivity" Text="正在检测外网…" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock x:Name="LocalIP" TextWrapping="Wrap" Opacity="0.75"/>
+            <Border BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" CornerRadius="8" Padding="14">
+              <StackPanel Spacing="5">
+                <TextBlock Text="校园网会话" FontWeight="SemiBold"/>
+                <TextBlock x:Name="SessionText" Text="正在查询…" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+            <WrapPanel Orientation="Horizontal">
+              <Button x:Name="LoginButton" Classes="accent" Content="立即认证" Click="OnLogin" Margin="0,0,8,6"/>
+              <Button x:Name="RefreshButton" Content="刷新状态" Click="OnRefresh" Margin="0,0,8,6"/>
+              <Button x:Name="LogoutButton" Content="注销…" Click="OnLogout" IsEnabled="False" Margin="0,0,0,6"/>
+            </WrapPanel>
+            <TextBlock x:Name="MonitorText" TextWrapping="Wrap" Opacity="0.75"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="账号">
+        <StackPanel Spacing="9" Margin="2,16" MaxWidth="430" HorizontalAlignment="Left">
+          <TextBlock Text="校园网账号" FontWeight="SemiBold"/>
+          <TextBox x:Name="AccountBox" Watermark="学号或校园卡号" MinWidth="280"/>
+          <TextBlock Text="统一身份认证密码" FontWeight="SemiBold"/>
+          <TextBox x:Name="PasswordBox" PasswordChar="●"/>
+          <TextBlock x:Name="AccountState" Opacity="0.75" TextWrapping="Wrap"/>
+          <WrapPanel>
+            <Button x:Name="SaveAccountButton" Classes="accent" Content="保存并登录" Click="OnSaveAccount" Margin="0,4,8,0"/>
+            <Button Content="清除账号" Click="OnClearAccount" Margin="0,4,0,0"/>
+          </WrapPanel>
+        </StackPanel>
+      </TabItem>
+      <TabItem Header="设置">
+        <ScrollViewer>
+          <StackPanel Spacing="10" Margin="2,16,8,8">
+            <CheckBox Content="断网后自动认证" x:Name="AutoBox"/>
+            <Grid ColumnDefinitions="120,Auto" RowDefinitions="Auto,Auto" RowSpacing="10">
+              <TextBlock Text="认证区域" VerticalAlignment="Center"/>
+              <ComboBox x:Name="ModeBox" Grid.Column="1" MinWidth="185"/>
+              <TextBlock Grid.Row="1" Text="检测间隔（秒）" VerticalAlignment="Center"/>
+              <NumericUpDown x:Name="IntervalBox" Grid.Row="1" Grid.Column="1" Minimum="5" Maximum="60" Increment="1" FormatString="0"/>
+            </Grid>
+            <CheckBox Content="登录系统时启动 SZUWeb" x:Name="StartupBox"/>
+            <Button Classes="accent" Content="保存设置" Click="OnSaveSettings"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="日志">
+        <Grid Margin="2,12,2,8" RowDefinitions="Auto,*">
+          <Button Content="刷新日志" Click="OnLogs" Margin="0,0,0,8"/>
+          <TextBox x:Name="LogText" Grid.Row="1" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    <TextBlock Grid.Row="2" x:Name="Feedback" TextWrapping="Wrap" FontSize="13" Margin="0,6,0,0"/>
+  </Grid>
+</Window>

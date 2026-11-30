@@ -1,0 +1,82 @@
+[
+  {
+    "content": "{\"username\":\"demo-student\",\"password\":\"example-only\",\"ip\":\"192.0.2.8\",\"acid\":\"2\",\"enc_ver\":\"srun_bx1\"}",
+    "key": "demo",
+    "expected": "n9evuNNqcBULlKhuC87CmdusAnb9RPlfh89ar7a77LshBCBiQYfl7onyQztjO5hPCfG+JuGIn8Cjkfqkkbc1c8ZPcqQ99suIUrEO01Av2tMolZjBRmFMYG5U7o4vHujGBuN91XQA9NfuLB78"
+  },
+  {
+    "expected": "bzb9LODrovth6DxTqhxkuQRM5nQ2YxFWCczbgZvjppDoByb+LZhqWaInhCJEwoAl/4aK3mfKoqYZb1Y48TF57kV7dXUTcBSTaXnsbOVOycYAob8Y8YE60rQg9ZaxVA0F42AfjyLCby7S8e19",
+    "content": "{\"username\":\"demo-card\",\"password\":\"q\\\"uote/深😀\",\"ip\":\"192.0.2.8\",\"acid\":\"2\",\"enc_ver\":\"srun_bx1\"}",
+    "key": "example-challenge-0123456789"
+  },
+  {
+    "expected": "wSFgRX3qcO9H0UUJhfzp0pQVq+uMmHMIphdUw685/TsTLviyoEKO0f4tg4rs8CQ7/doJLX7VkxzGEsn/zWZm5vyQJc5q0EoAnRBwVtM5d2bG1i32GSNopLVmedeVrrBa",
+    "content": "{\"username\":\"demo@dx\",\"password\":\"+&= %\",\"ip\":\"192.0.2.8\",\"acid\":\"2\",\"enc_ver\":\"srun_bx1\"}",
+    "key": "k"
+  },
+  {
+    "content": "{\"username\":\"demo\",\"password\":\"tab\\tcr\\rline\\n\",\"ip\":\"192.0.2.8\",\"acid\":\"2\",\"enc_ver\":\"srun_bx1\"}",
+    "key": "1234567890123456",
+    "expected": "iGNLPZdRo03u8/hIw9H8woBpvryKpH50lA7ze8DKgnAxkd/dvo95DZJ/Q0Bb34dQ8tG3TB7jd1f+2O6x1ToVuB3I8ppTilDt7gOIImINpnQ3JxGdOQL5TPp1JWp4vmH5XSTHakLs5q4="
+  },
+  {
+    "content": "{\"username\":\"demo\",\"password\":\"\\\\escape<>\",\"ip\":\"192.0.2.8\",\"acid\":\"2\",\"enc_ver\":\"srun_bx1\"}",
+    "key": "a-key-longer-than-four-words",
+    "expected": "DI5u/v/KIwS24EFBVkruuOr/z45y1cTg4TJ8NpJyh0owan7r/5o+q0YrZelOvt8cXe3rsgVU+P80Z0GTLHKPjimRRBxxWmFygfJTe+N3q25cVaQDuotDSWvtOpwF3tvE"
+  },
+  {
+    "key": "x",
+    "content": "{\"username\":\"demo\",\"password\":\"a very long mock password, for tests only\",\"ip\":\"192.0.2.8\",\"acid\":\"2\",\"enc_ver\":\"srun_bx1\"}",
+    "expected": "2314uMiUURMbDpf27RU8c6S8wTtj6y0MtTg2+aeoGYcEnSmgnVMkoUqELUfakWjNeTGSF6oo8oI/FWb6HeIlAfMzYAQr/hkPjsn+STqHORpp3OqB9uEzLUmRAV4d3kuL1ZA0RjF3p6SXzGK24MtJLR2RC9q01g16srE2rM4K2gZ="
+  },
+  {
+    "content": "ENCzsdfF8j61yX}ZFsan2Cw,",
+    "key": "706ca828bca0385813dbad3c681d06bd2aa399dac946dc59c0996daeee6f529a",
+    "expected": "HhYAZttbe3T5dDwZA+HWHyHntdWnEkDAiwyu7L=="
+  },
+  {
+    "content": "圳dYdk2r7xgHWPB6PRWJ1Gk8c大gSCifdFz",
+    "key": "e173e4eaede5fe878f78e2978aa2447c462ddaed16dc0cf0b9cd7f78df0cac5e",
+    "expected": "8+qC2joQPB3tla3wHPXmJdEdXjJPZHOgVDXXLF6etuxumV/CLqbb1JFMogH="
+  },
+  {
+    "content": "Eq8oB7GVvouNndNWYzjFnMpfS圳2Vi\"Rb1{n3U6t3",
+    "key": "N",
+    "expected": "mebfAf9OryxwgqkKVd6xEJwdxRzuBOYTuMqzTBeEkCYP7BG9v0sCRGMsux0TiPJS"
+  },
+  {
+    "content": "yLDUwMb圳qJfg学Lq{nbK894RxgG",
+    "key": "58fed8a728e7eca0fa5f6b8a880627df7ffe0297c79bfbdabe898736a3566f89",
+    "expected": "MpIAUh0KjOXn5GvIZ9OaYUDiAX1AI89Y6/c8q4QtJPK1JF7B"
+  },
+  {
+    "content": "kf3PGdlDcIfw8,4Jx3{l8S0QPnuQ0}KZ学e6lOGPoZ:a大70gy,U}4gAI学qK4{pdEuN学b学0lCo7pt}L:I198F6学sXy:riJ1R\"IaKM{t5圳9SQ学大W6PyE",
+    "key": "f32cf21449273d7cee9d9136682575250def91799e2786d3748421599e3e9c8f",
+    "expected": "1C7YGTicS3szugRcW1wHfpL65xHvP9gPeQRtUXpHrcKNB5+mBcvlYyX02AgTBMqJsPTJuJaDlgTPbiIRqTWcYccy/kf/+09RHn+iKl0VxD9DMTeR1dfMofu7XtRzm32yBd0rg87VuVeGXlohsCZLF3k2MKk/8ukwYFRi7PlV+5QCdt1G/wWmsL=="
+  },
+  {
+    "content": "6Gb7K大uj4SM2G6MzX9nEWTLLcYJbg}KDTCyGrmfN4eUqlLP1wzq大U深\"IvG9LRo7jsC",
+    "key": "c7d1afcc4f14a3e3e04d42f8ac2acaf127972d33e5901a19bbd47d5552c7f47e",
+    "expected": "BCkm8wWPbS/zvINeS3wg0VaHjvx3D6LVSel4xx0Z6BAON21vlwZY4h9eZ/ajecI4nYCFU4bzFsRhRfIU/FmR0aw4vAFU3mRLsrQ5U+=="
+  },
+  {
+    "content": "WVnD8dPCi7M0orfeM}omE圳rX6V大1t1m{0JeVB44EUmV大ThYJyp6lBcgQFqAi学ABDQsaJ",
+    "key": "ZJxfYzaqIhDxR",
+    "expected": "dW/KN4cOB21efbSfYW0K6P5UcQ03Ry2IlfuLvvkGQvChtfVIiWh/EoKTc6olXWWHEtBTppzGCjB2ujdyAXfcL3z3caEzsyW7fxCrHpRG0fS="
+  },
+  {
+    "content": "t8ilkl3mVqhQp0T2gKNTn\"Bt9CnSVoJC2dIdxINRSaxsZisdl深BW16RuVNPkgtugkI42{41IB:oS3oK{深NfCYhaAMBrGLPpa",
+    "key": "44853040b7a05814d32feb3e719e01fcd3fe22a4248ac9ed336de7daecd3ada8",
+    "expected": "4IxQGroTwQLdqZgUTFIuT1+4Tg+881c0e9nE1b/6Cv6FLPaXqiQFh5uE4idVhPDYb2/VDM64EnTkLKoNRRLsv004qNOPpTubGkzI1itqdLV5vZL5tZdPT2zc2bib4wxT5Q2G+iRXbtv="
+  },
+  {
+    "content": "JhT\"jN75ehVKjl\"X7学f5yP8\"th5nRk\"wfF44深,uUVKX0RgQiQmXKGtQksSNYqkNWQq深l2:UcUNxBR{",
+    "key": "fd54c7b2c1d0e2adcd93c0a5eb2d37dc2c9a7a5236bb4734865425feeaa4e2fe",
+    "expected": "94luh26nRWoD3rxSL+onltOcPcbJKDWbrpqHJl2GWe0CFoVuefZDD80hxWRmDLSeEeo+YyVEWClDLC2TuRbTaVnJPX53nXIF/Ye9qT+O8xW+AZ2RE2k6qv=="
+  },
+  {
+    "content": "OmQsreK8",
+    "key": "67442931a4c4555e1db7e9e779f6bee9cd56481fb339258e4d27eb0d1cb7c2b7",
+    "expected": "D+/DLfgbXMj9Pr1E"
+  }
+]

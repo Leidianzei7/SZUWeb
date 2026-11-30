@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/SZUWeb.Core.csproj" />
+    <EmbeddedResource Include="../../Tests/SZUWebCoreTests/Fixtures/srun-vectors.json" LogicalName="srun-vectors.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,105 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS universal
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare temporary test keychain
+        run: |
+          keychain="$RUNNER_TEMP/szuweb-test.keychain-db"
+          password="$(uuidgen)"
+          security create-keychain -p "$password" "$keychain"
+          security default-keychain -d user -s "$keychain"
+          security list-keychains -d user -s "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+      - run: ./scripts/build.sh --test
+      - run: ./scripts/build.sh --dmg
+      - name: Check app and bundled CLI
+        run: |
+          codesign --verify --strict build/SZUWeb.app
+          lipo -verify_arch arm64 x86_64 build/SZUWeb.app/Contents/MacOS/SZUWeb
+          build/SZUWeb.app/Contents/MacOS/SZUWeb version
+          test -s build/SZUWeb.app/Contents/Resources/AppIcon.icns
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-universal
+          path: dist/SZUWeb-*.dmg*
+          if-no-files-found: error
+
+  desktop:
+    name: ${{ matrix.rid }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2022, rid: win-x64 }
+          - { os: ubuntu-22.04, rid: linux-x64 }
+    runs-on: ${{ matrix.os }}
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test protocol, local credentials and concurrency
+        run: dotnet run --project desktop/Tests -c Release
+      - name: Publish desktop app and CLI
+        run: python scripts/package_desktop.py ${{ matrix.rid }}
+      - name: Launch Windows release
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Get-ChildItem dist/*.zip
+          Expand-Archive $archive -DestinationPath build/smoke
+          $bundle = Resolve-Path build/smoke/SZUWeb
+          $env:DOTNET_ROOT = "$env:RUNNER_TEMP/no-installed-runtime"
+          & "$bundle/szuweb-cli.exe" version
+          if ($LASTEXITCODE -ne 0) { throw 'CLI failed to start' }
+          $app = Start-Process "$bundle/SZUWeb.exe" -PassThru
+          try {
+            for ($i = 0; $i -lt 45; $i++) {
+              $app.Refresh()
+              if ($app.HasExited) { throw "GUI exited with $($app.ExitCode)" }
+              if ($app.MainWindowHandle -ne 0 -and $app.MainWindowTitle -eq 'SZUWeb') { break }
+              Start-Sleep -Seconds 1
+            }
+            if ($app.MainWindowTitle -ne 'SZUWeb') { throw 'Desktop window did not open' }
+          } finally {
+            if (!$app.HasExited) { $app.Kill() }
+          }
+      - name: Launch Linux release
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xdotool libfontconfig1 libice6 libsm6
+          mkdir -p build/smoke
+          tar -xzf dist/*.tar.gz -C build/smoke
+          export DOTNET_ROOT="$RUNNER_TEMP/no-installed-runtime"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/szuweb-config"
+          build/smoke/SZUWeb/szuweb-cli version
+          xvfb-run -a sh -ec '
+            build/smoke/SZUWeb/SZUWeb &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true" EXIT
+            timeout 45 xdotool search --sync --onlyvisible --name "^SZUWeb$"
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.rid }}
+          path: dist/SZUWeb-*
+          if-no-files-found: error

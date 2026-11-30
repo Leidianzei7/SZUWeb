@@ -1,0 +1,13 @@
+.build/
+build/
+dist/
+bin/
+obj/
+.swiftpm/
+.vs/
+.idea/
+*.user
+*.log
+credentials.json
+.env
+.DS_Store
