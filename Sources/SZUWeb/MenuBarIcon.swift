@@ -1,6 +1,6 @@
 import AppKit
 
-/// 菜单栏图标：圆角框里的 “SZUWeb” 字样（模板图，自动适配深浅色菜单栏），
+/// 菜单栏图标：圆角框里的 “SZU” 字样（模板图，自动适配深浅色菜单栏），
 /// 右下角小徽标表示状态，避免与系统 Wi-Fi 图标混淆。
 enum MenuBarIcon {
     private static var cache: [Phase: NSImage] = [:]
@@ -28,20 +28,19 @@ enum MenuBarIcon {
     }
 
     private static func draw(badge: Badge, dim: Bool) -> NSImage {
-        let frame = CGRect(x: 1.5, y: 2.5, width: 43, height: 13)
-        let size = NSSize(width: frame.maxX + (badge == .none ? 1.5 : 8), height: 18)
+        let size = NSSize(width: badge == .none ? 28 : 34, height: 18)
         let image = NSImage(size: size, flipped: false) { _ in
             guard let cg = NSGraphicsContext.current?.cgContext else { return false }
             let alpha: CGFloat = dim ? 0.55 : 1
 
-            // 圆角框与字标。
+            let frame = CGRect(x: 1.5, y: 2.5, width: 25, height: 13)
             cg.setStrokeColor(CGColor(gray: 0, alpha: alpha))
             cg.setLineWidth(1.5)
             cg.addPath(CGPath(roundedRect: frame, cornerWidth: 3.5, cornerHeight: 3.5, transform: nil))
             cg.strokePath()
 
             let font = NSFont.systemFont(ofSize: 9.5, weight: .heavy)
-            let text = NSAttributedString(string: "SZUWeb", attributes: [
+            let text = NSAttributedString(string: "SZU", attributes: [
                 .font: font, .foregroundColor: NSColor.black.withAlphaComponent(alpha), .kern: 0.3,
             ])
             let w = text.size().width - 0.3
@@ -50,7 +49,7 @@ enum MenuBarIcon {
 
             // —— 状态徽标（框右下角）——
             guard badge != .none else { return true }
-            let bc = CGPoint(x: frame.maxX + 2.3, y: 4.6)
+            let bc = CGPoint(x: 28.8, y: 4.6)
             cg.setBlendMode(.clear)
             cg.fillEllipse(in: CGRect(x: bc.x - 5.4, y: bc.y - 5.4, width: 10.8, height: 10.8))
             cg.setBlendMode(.normal)
@@ -109,7 +108,7 @@ enum MenuBarIcon {
     static func renderPreview(to url: URL) {
         let phases: [Phase] = [.online, .checking, .authenticating, .offline, .blocked, .offCampus, .noCampus, .paused, .noAccount, .needsMigration, .disconnected]
         let scale: CGFloat = 4
-        let cell = NSSize(width: 66, height: 26)
+        let cell = NSSize(width: 48, height: 26)
         let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(cell.width * CGFloat(phases.count) * scale),
                                    pixelsHigh: Int(cell.height * 2 * scale), bitsPerSample: 8, samplesPerPixel: 4,
                                    hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!

@@ -55,7 +55,7 @@ func render(size: CGFloat) -> NSBitmapImageRep {
 
     // SZU 用粗黑，Web 用细灰，以大写字母高度垂直居中。
     let u = rect.width / 100
-    let fontSize = 21 * u
+    let fontSize = 23 * u
     let bold = NSFont.systemFont(ofSize: fontSize, weight: .bold)
     let light = NSFont.systemFont(ofSize: fontSize, weight: .light)
     let paragraph = NSMutableParagraphStyle()

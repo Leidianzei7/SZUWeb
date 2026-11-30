@@ -12,7 +12,7 @@ permissions:
 jobs:
   macos:
     name: macOS universal
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
       - name: Prepare temporary test keychain
@@ -30,6 +30,9 @@ jobs:
           codesign --verify --strict build/SZUWeb.app
           archs=" $(lipo -archs build/SZUWeb.app/Contents/MacOS/SZUWeb) "
           [[ "$archs" == *" arm64 "* && "$archs" == *" x86_64 "* ]]
+          # Use the same generation of SwiftUI and AppKit appearance as the original app.
+          sdk=$(xcrun vtool -arch arm64 -show-build build/SZUWeb.app/Contents/MacOS/SZUWeb | awk '$1 == "sdk" {print $2}')
+          [[ "${sdk%%.*}" -ge 27 ]]
           build/SZUWeb.app/Contents/MacOS/SZUWeb version
           test -s build/SZUWeb.app/Contents/Resources/AppIcon.icns
       - uses: actions/upload-artifact@v4
